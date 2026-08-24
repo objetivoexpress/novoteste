@@ -282,7 +282,7 @@
         <div class="builder" style="display:grid;gap:1.25rem;margin-top:1.25rem">
           <div class="card">
             <p class="badge">Montar pedido</p>
-            <h2 style="margin:.6rem 0;font-size:1.8rem">Até 16 km: R$ 40. Acima disso, só o km × R$ 2,50.</h2>
+            <h2 style="margin:.6rem 0;font-size:1.8rem">Até 10 km: R$ 5,00/km. A partir de 11 km: só R$ 2,50/km.</h2>
             <p class="muted">Distância pela rota mais rápida. 15 minutos de espera grátis; depois, R$ 1,00 por minuto. O valor é ESTIMATIVA.</p>
 
             <div class="row two" style="margin-top:1.25rem">
@@ -368,9 +368,9 @@
           <aside class="card card-2 sticky">
             <p class="badge">Protocolo <span id="protocol">OE-PENDENTE</span></p>
             <h3 style="margin:.7rem 0">Resumo da solicitação</h3>
-            <p class="warn">ESTIMATIVA. Até 16 km = R$ 40. Acima de 16 km cobra só km × R$ 2,50 (sem os R$ 40). Express +20% do total. Agendado + R$ 20. Pode mudar se a rota real for diferente.</p>
+            <p class="warn">ESTIMATIVA. Até 10 km = R$ 5,00/km. A partir de 11 km cobra só R$ 2,50/km (sem os R$ 5). Express +20% do total. Agendado + R$ 20. Pode mudar se a rota real for diferente.</p>
             <p class="subtle" id="routeStatus" style="margin:.75rem 0"></p>
-            <div class="lines" id="lines"><p class="muted">Informe os dois CEPs. Até 16 km a saída é R$ 40. Acima, só km × R$ 2,50.</p></div>
+            <div class="lines" id="lines"><p class="muted">Informe os dois CEPs. Até 10 km = R$ 5,00/km. A partir de 11 km = só R$ 2,50/km.</p></div>
             <div style="display:flex;justify-content:space-between;align-items:end;margin-top:1rem">
               <div>
                 <p class="subtle">Estimativa</p>
@@ -458,7 +458,7 @@
   <script>
     const PHONE = "5511944912805";
     const ADS_WA = "https://api.whatsapp.com/send?phone=5511944912805&text=Ola%2C%20quero%20solicitar%20um%20motoboy.%20Pode%20me%20passar%20a%20disponibilidade%3F";
-    const FREE_WAIT = 15, KM_IN = 16, BASE = 40, KM_RATE = 2.5, EXPRESS = 0.2, SCHED = 20;
+    const FREE_WAIT = 15, KM_IN = 10, RATE_FIRST = 5, KM_RATE = 2.5, EXPRESS = 0.2, SCHED = 20;
 
     const state = {
       clientKind: "particular",
@@ -612,12 +612,11 @@
       const km = state.km;
       const kmLabel = km.toFixed(1).replace(".", ",");
       const extraKm = Math.max(0, km - KM_IN);
-      const displacement = km <= KM_IN ? BASE : Math.round(km * KM_RATE * 100) / 100;
       const lines = [{
-        label: extraKm > 0
-          ? kmLabel + " km × R$ 2,50"
-          : "Saída até 16 km (rota " + kmLabel + " km)",
-        amount: displacement
+        label: extraKm > 0 ? kmLabel + " km × R$ 2,50" : kmLabel + " km × R$ 5,00",
+        amount: extraKm > 0
+          ? Math.round(km * KM_RATE * 100) / 100
+          : Math.round(km * RATE_FIRST * 100) / 100
       }];
       if (state.photoProof) lines.push({ label: "Prova fotográfica", amount: 5 });
       if (state.signature) lines.push({ label: "Protocolo com assinatura", amount: 5 });
@@ -665,11 +664,11 @@
         "",
         address("Coleta", state.origin, $("originCep").value, $("originNumber").value, $("originComplement").value),
         address("Entrega", state.dest, $("destCep").value, $("destNumber").value, $("destComplement").value),
-        q.ready ? "Distância (rota mais rápida): " + q.km.toFixed(1).replace(".", ",") + " km — até 16 km = R$ 40; acima de 16 km cobra só km × R$ 2,50" : null,
+        q.ready ? "Distância (rota mais rápida): " + q.km.toFixed(1).replace(".", ",") + " km — até 10 km = R$ 5,00/km; a partir de 11 km = só R$ 2,50/km (sem os R$ 5)" : null,
         "Opções: " + extras.join(", "),
         "",
         "ESTIMATIVA: " + (q.ready ? brl(q.total) : "a confirmar"),
-        "AVISO: ESTIMATIVA. Até 16 km = R$ 40. Acima de 16 km = km × R$ 2,50 (sem a saída de R$ 40). Poderá haver alteração se a rota real for diferente.",
+        "AVISO: ESTIMATIVA. Até 10 km = R$ 5,00/km. A partir de 11 km cobra só R$ 2,50/km, sem os R$ 5. Poderá haver alteração se a rota real for diferente.",
         "SLA: " + q.sla,
         $("notes").value ? "Obs: " + $("notes").value : null
       ].filter(Boolean);
@@ -680,7 +679,7 @@
       const q = quote();
       $("sla").textContent = q.sla;
       if (!q.ready) {
-        $("lines").innerHTML = '<p class="muted">Informe os dois CEPs. Até 16 km a saída é R$ 40. Acima, só km × R$ 2,50.</p>';
+        $("lines").innerHTML = '<p class="muted">Informe os dois CEPs. Até 10 km = R$ 5,00/km. A partir de 11 km = só R$ 2,50/km.</p>';
         $("total").textContent = "—";
         $("waBtn").href = ADS_WA;
         return;
