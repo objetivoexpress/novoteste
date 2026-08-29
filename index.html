@@ -39,8 +39,7 @@
     }
     h1,h2,h3 { font-family: Archivo, system-ui, sans-serif; }
     a { color: inherit; text-decoration: none; }
-    button, select, input, textarea { font: inherit; color: inherit; }
-    img { max-width: 100%; }
+    button { font: inherit; color: inherit; }
     .wrap { width: min(calc(100% - 1.5rem), var(--max)); margin-inline: auto; }
     header {
       position: sticky; top: 0; z-index: 50;
@@ -77,7 +76,6 @@
       text-transform: uppercase; color: var(--yellow);
     }
     .muted { color: var(--muted); }
-    .subtle { color: var(--subtle); font-size: .75rem; }
     .hero { padding: 3rem 0; }
     .hero-grid { display: grid; gap: 1.5rem; }
     h1 { font-size: clamp(2rem, 6vw, 3.7rem); line-height: .95; max-width: 14ch; margin: 1rem 0; }
@@ -109,56 +107,30 @@
       background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; padding: 1.25rem;
     }
     .yellow-box { background: rgba(255,208,0,.1); border-color: rgba(255,208,0,.25); }
-    .choice {
-      width: 100%; text-align: left; border: 1px solid var(--border); background: var(--surface-2);
-      border-radius: .75rem; padding: .85rem 1rem; cursor: pointer;
-    }
-    .choice.on { border-color: rgba(255,208,0,.5); background: rgba(255,208,0,.1); }
-    .choice small { display: block; color: var(--muted); font-size: .75rem; margin-top: .2rem; }
-    label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: .4rem; }
-    input, select, textarea {
-      width: 100%; height: 44px; border-radius: .65rem; border: 1px solid var(--border);
-      background: var(--surface); padding: 0 .75rem;
-    }
-    textarea { height: auto; min-height: 44px; padding: .7rem .75rem; resize: vertical; }
-    .addr { background: var(--surface-2); border: 1px solid var(--border); border-radius: 1rem; padding: 1rem; }
-    .addr h3 { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--yellow); margin-bottom: .75rem; }
-    .row { display: grid; gap: .75rem; }
-    .stepper { display: flex; align-items: center; gap: .5rem; }
-    .stepper button {
-      width: 44px; height: 44px; border-radius: .65rem; border: 1px solid var(--border);
-      background: var(--surface-2); color: var(--fg); cursor: pointer;
-    }
-    .stepper .val {
-      flex: 1; height: 44px; display: grid; place-items: center; border: 1px solid var(--border); border-radius: .65rem;
-    }
-    .warn {
-      border: 1px solid rgba(255,208,0,.35); background: rgba(255,208,0,.1);
-      border-radius: .7rem; padding: .75rem; font-size: .9rem; font-weight: 600;
-    }
-    .lines { display: grid; gap: .45rem; font-size: .9rem; }
-    .lines div { display: flex; justify-content: space-between; gap: 1rem; }
-    .lines span:first-child { color: var(--muted); }
-    .total { font-size: 2rem; font-weight: 700; }
     footer { border-top: 1px solid var(--border); padding: 2.5rem 0; }
     .foot { display: grid; gap: 1.5rem; }
     .copy { margin-top: 1.5rem; padding-top: 1.1rem; border-top: 1px solid var(--border); font-size: .75rem; color: var(--subtle); }
-    .contact a.wa {
+    .contact a.wa, .contact .wa {
       display: flex; align-items: center; gap: .75rem; border: 1px solid var(--border);
       background: var(--surface-2); border-radius: .75rem; padding: 1rem; margin-top: .75rem;
     }
-    .hide { display: none; }
+    .mobile-cta {
+      position: fixed; inset: auto 0 0 0; z-index: 40;
+      border-top: 1px solid rgba(255,208,0,.25);
+      background: rgba(8,8,8,.95); padding: .75rem;
+      padding-bottom: max(.75rem, env(safe-area-inset-bottom));
+    }
+    .mobile-cta .btn { width: 100%; }
     @media (min-width: 800px) {
       nav.desktop { display: flex; }
       .menu-btn { display: none; }
-      .hero-grid, .grid-2, .row.two, .builder { grid-template-columns: 1.15fr .85fr; }
+      .hero-grid, .grid-2 { grid-template-columns: 1.15fr .85fr; }
       .pills { grid-template-columns: 1fr 1fr; }
       .grid-3 { grid-template-columns: repeat(3, 1fr); }
       .grid-4, .svc { grid-template-columns: 1fr 1fr; }
       .foot { grid-template-columns: 1fr 1fr 1fr; }
-      .addr-grid { grid-template-columns: 1fr 1fr; }
       .card { padding: 2.2rem; }
-      .sticky { position: sticky; top: 96px; }
+      .mobile-cta { display: none; }
     }
     @media (min-width: 1100px) {
       .grid-4 { grid-template-columns: repeat(4, 1fr); }
@@ -195,10 +167,10 @@
       <div class="wrap hero-grid">
         <div class="card">
           <p class="badge">Motofrete profissional em São Paulo</p>
-          <h1>Pedido montado. Não um recado no WhatsApp.</h1>
-          <p class="muted">A Objetivo Express opera com documentação em dia, protocolo, prova de entrega e cotação por CEP. Você escolhe o serviço — o motoboy não improvisa no caminho.</p>
+          <h1>Motofrete rápido, regularizado e direto no WhatsApp.</h1>
+          <p class="muted">A Objetivo Express atende São Paulo com documentação em dia, prova de entrega e comunicação clara. Você pede no WhatsApp — o motoboy não improvisa no caminho.</p>
           <div class="actions">
-            <a class="btn btn-primary" href="#solicitar">Montar pedido</a>
+            <a class="btn btn-primary" href="https://api.whatsapp.com/send?phone=5511944912805&text=Ola%2C%20quero%20solicitar%20um%20motoboy.%20Pode%20me%20passar%20a%20disponibilidade%3F" target="_blank" rel="noopener">Solicitar atendimento</a>
             <a class="btn btn-ghost" href="https://api.whatsapp.com/send?phone=5511914355526&text=Ola%2C%20preciso%20de%20suporte.%20Pode%20me%20ajudar%3F" target="_blank" rel="noopener">Falar com suporte</a>
           </div>
           <div class="sitelinks-bar" aria-label="Links rapidos">
@@ -218,12 +190,12 @@
         </div>
         <aside class="card card-2 yellow-box">
           <p class="badge">Objetivo Express</p>
-          <h2 style="margin:.75rem 0 0;font-size:1.6rem">Operação regularizada, com opções que o cliente escolhe.</h2>
+          <h2 style="margin:.75rem 0 0;font-size:1.6rem">Operação regularizada, com atendimento direto.</h2>
           <ul class="list">
-            <li><span class="num">01</span> Cotação por CEP (distância real)</li>
-            <li><span class="num">02</span> Express, padrão ou agendado</li>
-            <li><span class="num">03</span> Prova fotográfica e protocolo</li>
-            <li><span class="num">04</span> Sigilo incluso, espera, ida e volta</li>
+            <li><span class="num">01</span> CNH, placa vermelha, curso e moto do ano</li>
+            <li><span class="num">02</span> Atendimento no WhatsApp, sem enrolação</li>
+            <li><span class="num">03</span> Prova fotográfica e protocolo sob pedido</li>
+            <li><span class="num">04</span> São Paulo e região, com pontualidade</li>
           </ul>
         </aside>
       </div>
@@ -234,14 +206,14 @@
         <div class="card">
           <p class="badge">Sobre a empresa</p>
           <h2 style="margin:1rem 0;font-size:2rem">Motofrete confiável, com operação visível.</h2>
-          <p class="muted">Atendemos São Paulo com coleta e entrega de documentos, encomendas e rotinas empresariais. A proposta não é só deslocar rápido: é organizar o pedido, registrar o serviço e devolver comprovação.</p>
+          <p class="muted">Atendemos São Paulo com coleta e entrega de documentos, encomendas e rotinas empresariais. A proposta não é só deslocar rápido: é comunicar com clareza, registrar o serviço e devolver comprovação.</p>
         </div>
         <div class="card">
           <h3>O que muda na prática</h3>
           <div class="list">
-            <div class="card card-2" style="padding:1rem"><b>Pedido estruturado</b><p class="muted" style="margin-top:.35rem">Você escolhe carga, prioridade e extras antes de chamar.</p></div>
-            <div class="card card-2" style="padding:1rem"><b>Protocolo</b><p class="muted" style="margin-top:.35rem">Cada solicitação gera um código para acompanhamento.</p></div>
-            <div class="card card-2" style="padding:1rem"><b>Prova de entrega</b><p class="muted" style="margin-top:.35rem">Foto e/ou assinatura, se você ligar a opção.</p></div>
+            <div class="card card-2" style="padding:1rem"><b>Atendimento direto</b><p class="muted" style="margin-top:.35rem">Você fala com quem vai fazer a entrega, no WhatsApp.</p></div>
+            <div class="card card-2" style="padding:1rem"><b>Documentação em dia</b><p class="muted" style="margin-top:.35rem">CNH, placa vermelha, curso e moto atual.</p></div>
+            <div class="card card-2" style="padding:1rem"><b>Prova de entrega</b><p class="muted" style="margin-top:.35rem">Foto e/ou assinatura, quando você pedir.</p></div>
           </div>
         </div>
       </div>
@@ -276,124 +248,15 @@
       </div>
     </section>
 
-    <section id="solicitar" style="padding-top:0">
-      <div class="wrap">
-        <p class="badge">Solicitar atendimento</p>
-        <div class="builder" style="display:grid;gap:1.25rem;margin-top:1.25rem">
-          <div class="card">
-            <p class="badge">Montar pedido</p>
-            <h2 style="margin:.6rem 0;font-size:1.8rem">Até 10 km: R$ 5,00/km. A partir de 11 km: só R$ 2,50/km.</h2>
-            <p class="muted">Distância pela rota mais rápida. 15 minutos de espera grátis; depois, R$ 1,00 por minuto. O valor é ESTIMATIVA.</p>
-
-            <div class="row two" style="margin-top:1.25rem">
-              <button type="button" class="choice on" data-kind="particular">Cliente particular</button>
-              <button type="button" class="choice" data-kind="empresa">Empresa / CNPJ</button>
-            </div>
-
-            <label style="margin-top:1.25rem">Tipo de carga</label>
-            <div class="row two">
-              <button type="button" class="choice on" data-service="documentos">Documentos<small>Contratos, cartório, banco, envelopes</small></button>
-              <button type="button" class="choice" data-service="encomenda">Encomenda<small>Pacotes, compras, chaves, volumes pequenos</small></button>
-              <button type="button" class="choice" data-service="empresarial">Empresarial<small>Rotinas internas, peças, recorrente</small></button>
-              <button type="button" class="choice" data-service="especial">Especial<small>Aeroporto, farmácia, material com regra</small></button>
-            </div>
-
-            <label style="margin-top:1.25rem">Prioridade</label>
-            <div class="row two" style="grid-template-columns:repeat(3,1fr)">
-              <button type="button" class="choice on" data-prio="padrao">Padrão<small>Tabela normal, 90 a 150 min</small></button>
-              <button type="button" class="choice" data-prio="express">Express<small>+20% do total · até 60 min</small></button>
-              <button type="button" class="choice" data-prio="agendado">Agendado<small>+ R$ 20 · horário combinado</small></button>
-            </div>
-            <div id="agendaBox" class="hide" style="margin-top:.75rem">
-              <label for="schedule">Data e horário desejados</label>
-              <input id="schedule" placeholder="Ex.: amanhã 10h30" />
-            </div>
-
-            <div class="addr-grid" style="display:grid;gap:1rem;margin-top:1.25rem">
-              <div class="addr">
-                <h3>Coleta</h3>
-                <div class="row two">
-                  <div><label for="originCep">CEP</label><input id="originCep" inputmode="numeric" placeholder="00000-000" /></div>
-                  <div><label for="originNumber">Número</label><input id="originNumber" placeholder="123" /></div>
-                </div>
-                <div style="margin-top:.75rem"><label for="originComplement">Complemento</label><input id="originComplement" placeholder="Casa, apto 12, bloco B, portaria..." /></div>
-                <p class="subtle" id="originHint" style="margin-top:.45rem">Ex.: 01310-100</p>
-              </div>
-              <div class="addr">
-                <h3>Entrega</h3>
-                <div class="row two">
-                  <div><label for="destCep">CEP</label><input id="destCep" inputmode="numeric" placeholder="00000-000" /></div>
-                  <div><label for="destNumber">Número</label><input id="destNumber" placeholder="456" /></div>
-                </div>
-                <div style="margin-top:.75rem"><label for="destComplement">Complemento</label><input id="destComplement" placeholder="Casa, apto 34, bloco A, fundos..." /></div>
-                <p class="subtle" id="destHint" style="margin-top:.45rem">Ex.: 04538-132</p>
-              </div>
-            </div>
-
-            <div class="row two" style="margin-top:1.25rem">
-              <div>
-                <label>Pontos extras no caminho</label>
-                <div class="stepper">
-                  <button type="button" id="stopsMinus">−</button>
-                  <div class="val" id="stopsVal">0</div>
-                  <button type="button" id="stopsPlus">+</button>
-                </div>
-              </div>
-              <div>
-                <label>Tempo de espera no local</label>
-                <div class="stepper">
-                  <button type="button" id="waitMinus">−</button>
-                  <div class="val" id="waitVal">15 min</div>
-                  <button type="button" id="waitPlus">+</button>
-                </div>
-                <p class="subtle" id="waitHint" style="margin-top:.4rem">15 min grátis. Depois, R$ 1,00 por minuto — agora incluso.</p>
-              </div>
-            </div>
-
-            <label style="margin-top:1.25rem">Opções operacionais</label>
-            <div class="list" id="extras">
-              <button type="button" class="choice on" data-extra="photoProof">Prova fotográfica<small>+ R$ 5,00 — foto na coleta e na entrega</small></button>
-              <button type="button" class="choice on" data-extra="signature">Protocolo com assinatura<small>+ R$ 5,00 — confirmação no destino</small></button>
-              <button type="button" class="choice on" data-extra="confidential">Sigilo de documentos<small>Incluso — envelope lacrado, sem leitura</small></button>
-              <button type="button" class="choice" data-extra="roundTrip">Ida e volta<small>Dobra a estimativa (ida + volta)</small></button>
-              <button type="button" class="choice on" data-extra="callOnArrival">Ligar ao chegar<small>Incluso — aviso no ponto de coleta</small></button>
-            </div>
-
-            <div class="row two" style="margin-top:1.25rem">
-              <div><label for="name">Seu nome ou empresa</label><input id="name" placeholder="Como devemos chamar" /></div>
-              <div><label for="notes">Observação</label><textarea id="notes" placeholder="Portaria, volume, restrição..."></textarea></div>
-            </div>
-          </div>
-
-          <aside class="card card-2 sticky">
-            <p class="badge">Protocolo <span id="protocol">OE-PENDENTE</span></p>
-            <h3 style="margin:.7rem 0">Resumo da solicitação</h3>
-            <p class="warn">ESTIMATIVA. Até 10 km = R$ 5,00/km. A partir de 11 km cobra só R$ 2,50/km (sem os R$ 5). Express +20% do total. Agendado + R$ 20. Pode mudar se a rota real for diferente.</p>
-            <p class="subtle" id="routeStatus" style="margin:.75rem 0"></p>
-            <div class="lines" id="lines"><p class="muted">Informe os dois CEPs. Até 10 km = R$ 5,00/km. A partir de 11 km = só R$ 2,50/km.</p></div>
-            <div style="display:flex;justify-content:space-between;align-items:end;margin-top:1rem">
-              <div>
-                <p class="subtle">Estimativa</p>
-                <p class="total" id="total">—</p>
-              </div>
-              <p class="subtle" id="sla">—</p>
-            </div>
-            <a class="btn btn-primary" id="waBtn" style="width:100%;margin-top:1.1rem" target="_blank" rel="noopener">Enviar pedido no WhatsApp</a>
-            <p class="subtle" style="text-align:center;margin-top:.7rem">Abre o WhatsApp do motoboy com o pedido montado. Valor sujeito a confirmação.</p>
-          </aside>
-        </div>
-      </div>
-    </section>
-
     <section id="diferenciais">
       <div class="wrap">
         <p class="badge">Diferenciais</p>
         <h2 style="margin:1rem 0;font-size:2rem">Compromisso com cada coleta e entrega</h2>
         <div class="grid-4">
-          <article class="diff"><h3>Cotação por CEP</h3><p class="muted" style="margin-top:.4rem">A distância é a rota mais rápida entre os CEPs — não por zona.</p></article>
-          <article class="diff"><h3>SLA visível</h3><p class="muted" style="margin-top:.4rem">Padrão, express ou horário marcado. Você vê o prazo antes de enviar.</p></article>
-          <article class="diff"><h3>Prova operacional</h3><p class="muted" style="margin-top:.4rem">Foto e assinatura por R$ 5 cada. Sigilo incluso.</p></article>
-          <article class="diff"><h3>Pedido com protocolo</h3><p class="muted" style="margin-top:.4rem">O WhatsApp já sai formatado. Menos ida e volta, menos erro.</p></article>
+          <article class="diff"><h3>Regularização visível</h3><p class="muted" style="margin-top:.4rem">CNH, placa vermelha, curso motofretista e moto do ano.</p></article>
+          <article class="diff"><h3>Atendimento direto</h3><p class="muted" style="margin-top:.4rem">WhatsApp do motoboy e suporte. Sem intermediário genérico.</p></article>
+          <article class="diff"><h3>Prova operacional</h3><p class="muted" style="margin-top:.4rem">Foto e assinatura quando você pedir. Sigilo de documentos incluso.</p></article>
+          <article class="diff"><h3>São Paulo e região</h3><p class="muted" style="margin-top:.4rem">Documentos, encomendas e rotinas empresariais no mesmo dia.</p></article>
         </div>
       </div>
     </section>
@@ -403,9 +266,9 @@
         <p class="badge">Como funciona</p>
         <h2 style="margin:1rem 0;font-size:2rem">Solicite em 3 passos</h2>
         <div class="grid-3">
-          <article class="step"><span class="num" style="background:var(--yellow);color:#101010;width:44px;height:44px;border-radius:.7rem">01</span><h3 style="margin:.8rem 0 .3rem">Monte o pedido</h3><p class="muted">CEPs, número, complemento, prioridade e extras.</p></article>
-          <article class="step"><span class="num" style="background:var(--yellow);color:#101010;width:44px;height:44px;border-radius:.7rem">02</span><h3 style="margin:.8rem 0 .3rem">Confirme no WhatsApp</h3><p class="muted">O protocolo e o resumo já vão preenchidos.</p></article>
-          <article class="step"><span class="num" style="background:var(--yellow);color:#101010;width:44px;height:44px;border-radius:.7rem">03</span><h3 style="margin:.8rem 0 .3rem">Coleta e comprovação</h3><p class="muted">Deslocamento, entrega e prova conforme o que você ligou.</p></article>
+          <article class="step"><span class="num" style="background:var(--yellow);color:#101010;width:44px;height:44px;border-radius:.7rem">01</span><h3 style="margin:.8rem 0 .3rem">Chame no WhatsApp</h3><p class="muted">Passe coleta, entrega e o que precisa levar.</p></article>
+          <article class="step"><span class="num" style="background:var(--yellow);color:#101010;width:44px;height:44px;border-radius:.7rem">02</span><h3 style="margin:.8rem 0 .3rem">Confirme valor e prazo</h3><p class="muted">Combinamos na hora, com clareza, antes de sair.</p></article>
+          <article class="step"><span class="num" style="background:var(--yellow);color:#101010;width:44px;height:44px;border-radius:.7rem">03</span><h3 style="margin:.8rem 0 .3rem">Coleta e comprovação</h3><p class="muted">Deslocamento, entrega e prova se você pedir.</p></article>
         </div>
       </div>
     </section>
@@ -415,7 +278,7 @@
         <div class="card contact">
           <p class="badge">Contato</p>
           <h2 style="margin:1rem 0;font-size:2rem">Precisa solicitar um motoboy?</h2>
-          <p class="muted">Prefira montar o pedido acima. Se quiser falar direto:</p>
+          <p class="muted">Chame no WhatsApp e passe origem, destino e o que precisa levar.</p>
           <a class="wa" href="https://api.whatsapp.com/send?phone=5511944912805&text=Ola%2C%20quero%20solicitar%20um%20motoboy.%20Pode%20me%20passar%20a%20disponibilidade%3F" target="_blank" rel="noopener">
             <span class="num">W</span>
             <span><b>WhatsApp do motoboy</b><br /><span class="muted">+55 11 94491-2805</span></span>
@@ -428,8 +291,8 @@
         </div>
         <div class="card yellow-box">
           <h3 style="font-size:1.7rem">Objetivo Express</h3>
-          <p class="muted" style="margin-top:.5rem">Motofrete rápido, seguro e profissional em São Paulo. Pedido com protocolo, não só conversa.</p>
-          <a class="btn btn-primary" href="#solicitar" style="margin-top:1.5rem">Voltar ao pedido</a>
+          <p class="muted" style="margin-top:.5rem">Motofrete rápido, seguro e profissional em São Paulo. Peça no WhatsApp e confirme na hora.</p>
+          <a class="btn btn-primary" href="https://api.whatsapp.com/send?phone=5511944912805&text=Ola%2C%20quero%20solicitar%20um%20motoboy.%20Pode%20me%20passar%20a%20disponibilidade%3F" target="_blank" rel="noopener" style="margin-top:1.5rem">Solicitar atendimento</a>
         </div>
       </div>
     </section>
@@ -440,7 +303,7 @@
       <div class="foot">
         <div>
           <h3>Objetivo Express</h3>
-          <p class="muted" style="margin-top:.4rem">Motofrete com cotação, extras e comprovação em São Paulo.</p>
+          <p class="muted" style="margin-top:.4rem">Motofrete profissional com comprovação em São Paulo.</p>
         </div>
         <div>
           <h3>Atendimento</h3>
@@ -455,243 +318,14 @@
     </div>
   </footer>
 
+  <div class="mobile-cta">
+    <a class="btn btn-primary" href="https://api.whatsapp.com/send?phone=5511944912805&text=Ola%2C%20quero%20solicitar%20um%20motoboy.%20Pode%20me%20passar%20a%20disponibilidade%3F" target="_blank" rel="noopener">Solicitar atendimento</a>
+  </div>
+
   <script>
-    const PHONE = "5511944912805";
-    const ADS_WA = "https://api.whatsapp.com/send?phone=5511944912805&text=Ola%2C%20quero%20solicitar%20um%20motoboy.%20Pode%20me%20passar%20a%20disponibilidade%3F";
-    const FREE_WAIT = 15, KM_IN = 10, RATE_FIRST = 5, KM_RATE = 2.5, EXPRESS = 0.2, SCHED = 20;
-
-    const state = {
-      clientKind: "particular",
-      service: "documentos",
-      priority: "padrao",
-      extraStops: 0,
-      waitMin: 15,
-      photoProof: true,
-      signature: true,
-      confidential: true,
-      roundTrip: false,
-      callOnArrival: true,
-      origin: null,
-      dest: null,
-      km: null
+    document.getElementById("menuBtn").onclick = function () {
+      document.getElementById("mobileNav").classList.toggle("open");
     };
-
-    const $ = (id) => document.getElementById(id);
-    const brl = (n) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-    const digits = (v) => String(v || "").replace(/\D/g, "").slice(0, 8);
-    function formatCep(v) {
-      const d = digits(v);
-      return d.length <= 5 ? d : d.slice(0, 5) + "-" + d.slice(5);
-    }
-    function protocol() {
-      const d = new Date();
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, "0");
-      const day = String(d.getDate()).padStart(2, "0");
-      const r = Math.floor(1000 + Math.random() * 9000);
-      return "OE-" + y + m + day + "-" + r;
-    }
-    $("protocol").textContent = protocol();
-
-    $("menuBtn").onclick = () => $("mobileNav").classList.toggle("open");
-
-    document.querySelectorAll("[data-kind]").forEach((btn) => {
-      btn.onclick = () => {
-        document.querySelectorAll("[data-kind]").forEach((b) => b.classList.remove("on"));
-        btn.classList.add("on");
-        state.clientKind = btn.dataset.kind;
-        render();
-      };
-    });
-    document.querySelectorAll("[data-service]").forEach((btn) => {
-      btn.onclick = () => {
-        document.querySelectorAll("[data-service]").forEach((b) => b.classList.remove("on"));
-        btn.classList.add("on");
-        state.service = btn.dataset.service;
-        if (state.service === "documentos") {
-          state.confidential = true;
-          document.querySelector('[data-extra="confidential"]').classList.add("on");
-        }
-        render();
-      };
-    });
-    document.querySelectorAll("[data-prio]").forEach((btn) => {
-      btn.onclick = () => {
-        document.querySelectorAll("[data-prio]").forEach((b) => b.classList.remove("on"));
-        btn.classList.add("on");
-        state.priority = btn.dataset.prio;
-        $("agendaBox").classList.toggle("hide", state.priority !== "agendado");
-        render();
-      };
-    });
-    document.querySelectorAll("[data-extra]").forEach((btn) => {
-      btn.onclick = () => {
-        const key = btn.dataset.extra;
-        state[key] = !state[key];
-        btn.classList.toggle("on", state[key]);
-        render();
-      };
-    });
-
-    $("stopsMinus").onclick = () => { state.extraStops = Math.max(0, state.extraStops - 1); $("stopsVal").textContent = state.extraStops; render(); };
-    $("stopsPlus").onclick = () => { state.extraStops = Math.min(4, state.extraStops + 1); $("stopsVal").textContent = state.extraStops; render(); };
-    $("waitMinus").onclick = () => { state.waitMin = Math.max(0, state.waitMin - 5); updateWait(); render(); };
-    $("waitPlus").onclick = () => { state.waitMin = Math.min(120, state.waitMin + 5); updateWait(); render(); };
-    function updateWait() {
-      $("waitVal").textContent = state.waitMin + " min";
-      const extra = Math.max(0, state.waitMin - FREE_WAIT);
-      $("waitHint").textContent = extra
-        ? "15 min grátis. Depois, R$ 1,00 por minuto — agora + " + brl(extra)
-        : "15 min grátis. Depois, R$ 1,00 por minuto — agora incluso.";
-    }
-
-    async function lookupCep(cep) {
-      try {
-        const r = await fetch("https://brasilapi.com.br/api/cep/v2/" + cep);
-        if (!r.ok) return null;
-        const data = await r.json();
-        const lat = Number(data.location && data.location.coordinates && data.location.coordinates.latitude);
-        const lng = Number(data.location && data.location.coordinates && data.location.coordinates.longitude);
-        if (!isFinite(lat) || !isFinite(lng)) return null;
-        const label = [data.street, data.neighborhood, data.city, data.state].filter(Boolean).join(" — ");
-        return { cep: formatCep(cep), label: label || formatCep(cep), lat, lng };
-      } catch (e) { return null; }
-    }
-    async function routeKm(a, b) {
-      const coords = a.lng + "," + a.lat + ";" + b.lng + "," + b.lat;
-      const urls = [
-        "https://router.project-osrm.org/route/v1/driving/" + coords + "?overview=false&alternatives=false",
-        "https://routing.openstreetmap.de/routed-car/route/v1/driving/" + coords + "?overview=false&alternatives=false"
-      ];
-      for (const url of urls) {
-        try {
-          const r = await fetch(url);
-          if (!r.ok) continue;
-          const data = await r.json();
-          const m = data.routes && data.routes[0] && data.routes[0].distance;
-          if (typeof m === "number" && m > 0) return m / 1000;
-        } catch (e) {}
-      }
-      return null;
-    }
-
-    let tOrig, tDest;
-    function bindCep(inputId, hintId, key) {
-      $(inputId).addEventListener("input", (e) => {
-        e.target.value = formatCep(e.target.value);
-        const d = digits(e.target.value);
-        clearTimeout(key === "origin" ? tOrig : tDest);
-        if (d.length !== 8) {
-          state[key] = null; state.km = null; $(hintId).textContent = "CEP incompleto"; render(); return;
-        }
-        $(hintId).textContent = "Buscando CEP...";
-        const t = setTimeout(async () => {
-          const place = await lookupCep(d);
-          state[key] = place;
-          $(hintId).textContent = place ? place.label : "CEP não encontrado";
-          await refreshRoute();
-        }, 400);
-        if (key === "origin") tOrig = t; else tDest = t;
-      });
-    }
-    bindCep("originCep", "originHint", "origin");
-    bindCep("destCep", "destHint", "dest");
-
-    async function refreshRoute() {
-      if (!state.origin || !state.dest) { state.km = null; render(); return; }
-      $("routeStatus").textContent = "Calculando a rota mais rápida...";
-      state.km = await routeKm(state.origin, state.dest);
-      $("routeStatus").textContent = state.km == null ? "Não foi possível traçar a rota. Confira os CEPs." : "";
-      render();
-    }
-
-    function quote() {
-      const sla = state.priority === "express" ? "Até 60 min após confirmação"
-        : state.priority === "agendado" ? "No horário combinado" : "90 a 150 min após confirmação";
-      if (state.km == null) return { ready: false, lines: [], total: 0, sla, km: 0 };
-      const km = state.km;
-      const kmLabel = km.toFixed(1).replace(".", ",");
-      const extraKm = Math.max(0, km - KM_IN);
-      const lines = [{
-        label: extraKm > 0 ? kmLabel + " km × R$ 2,50" : kmLabel + " km × R$ 5,00",
-        amount: extraKm > 0
-          ? Math.round(km * KM_RATE * 100) / 100
-          : Math.round(km * RATE_FIRST * 100) / 100
-      }];
-      if (state.photoProof) lines.push({ label: "Prova fotográfica", amount: 5 });
-      if (state.signature) lines.push({ label: "Protocolo com assinatura", amount: 5 });
-      if (state.confidential) lines.push({ label: "Sigilo de documentos", amount: 0 });
-      const wait = Math.max(0, state.waitMin - FREE_WAIT);
-      lines.push(wait
-        ? { label: "Espera " + state.waitMin + " min (15 grátis + " + wait + " × R$ 1)", amount: wait }
-        : { label: "Espera " + state.waitMin + " min (15 min grátis)", amount: 0 });
-      if (state.extraStops > 0) lines.push({ label: state.extraStops + " ponto extra", amount: state.extraStops * 18 });
-      if (state.callOnArrival) lines.push({ label: "Ligar ao chegar", amount: 0 });
-      let total = lines.reduce((s, l) => s + l.amount, 0);
-      if (state.roundTrip) { lines.push({ label: "Ida e volta (dobra a estimativa)", amount: total }); total *= 2; }
-      if (state.priority === "express") { const extra = Math.round(total * EXPRESS * 100) / 100; lines.push({ label: "Express (+20% do total)", amount: extra }); total += extra; }
-      if (state.priority === "agendado") { lines.push({ label: "Agendado", amount: SCHED }); total += SCHED; }
-      return { ready: true, lines, total, sla, km };
-    }
-
-    function address(prefix, place, cep, number, complement) {
-      const parts = [place ? ("CEP " + place.cep + " — " + place.label) : (cep || "a informar")];
-      if (number) parts.push("nº " + number);
-      if (complement) parts.push(complement);
-      return prefix + ": " + parts.join(" — ");
-    }
-
-    function waText(q) {
-      const extras = [];
-      if (state.photoProof) extras.push("Prova fotográfica (+R$ 5)");
-      if (state.signature) extras.push("Protocolo com assinatura (+R$ 5)");
-      if (state.confidential) extras.push("Sigilo de documentos (incluso)");
-      if (state.roundTrip) extras.push("Ida e volta (dobra o valor)");
-      extras.push("Espera " + state.waitMin + " min");
-      if (state.extraStops) extras.push(state.extraStops + " ponto(s) extra");
-      if (state.callOnArrival) extras.push("Ligar ao chegar (incluso)");
-      const names = { documentos: "Documentos", encomenda: "Encomenda", empresarial: "Empresarial", especial: "Especial" };
-      const prios = { padrao: "Padrão", express: "Express", agendado: "Agendado" };
-      const lines = [
-        "*Pedido Objetivo Express*",
-        "Protocolo: " + $("protocol").textContent,
-        "",
-        $("name").value ? "Nome: " + $("name").value : null,
-        "Cliente: " + (state.clientKind === "empresa" ? "Empresa" : "Particular"),
-        "Serviço: " + names[state.service],
-        "Prioridade: " + prios[state.priority],
-        state.priority === "agendado" && $("schedule").value ? "Agenda: " + $("schedule").value : null,
-        "",
-        address("Coleta", state.origin, $("originCep").value, $("originNumber").value, $("originComplement").value),
-        address("Entrega", state.dest, $("destCep").value, $("destNumber").value, $("destComplement").value),
-        q.ready ? "Distância (rota mais rápida): " + q.km.toFixed(1).replace(".", ",") + " km — até 10 km = R$ 5,00/km; a partir de 11 km = só R$ 2,50/km (sem os R$ 5)" : null,
-        "Opções: " + extras.join(", "),
-        "",
-        "ESTIMATIVA: " + (q.ready ? brl(q.total) : "a confirmar"),
-        "AVISO: ESTIMATIVA. Até 10 km = R$ 5,00/km. A partir de 11 km cobra só R$ 2,50/km, sem os R$ 5. Poderá haver alteração se a rota real for diferente.",
-        "SLA: " + q.sla,
-        $("notes").value ? "Obs: " + $("notes").value : null
-      ].filter(Boolean);
-      return lines.join("\n");
-    }
-
-    function render() {
-      const q = quote();
-      $("sla").textContent = q.sla;
-      if (!q.ready) {
-        $("lines").innerHTML = '<p class="muted">Informe os dois CEPs. Até 10 km = R$ 5,00/km. A partir de 11 km = só R$ 2,50/km.</p>';
-        $("total").textContent = "—";
-        $("waBtn").href = ADS_WA;
-        return;
-      }
-      $("lines").innerHTML = q.lines.map((l) => "<div><span>" + l.label + "</span><span>" + (l.amount === 0 ? "incluso" : brl(l.amount)) + "</span></div>").join("");
-      $("total").textContent = brl(q.total);
-      $("waBtn").href = "https://api.whatsapp.com/send?phone=" + PHONE + "&text=" + encodeURIComponent(waText(q));
-    }
-    ["name","notes","schedule","originNumber","originComplement","destNumber","destComplement"].forEach((id) => {
-      $(id).addEventListener("input", render);
-    });
-    render();
   </script>
 </body>
 </html>
